@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Liquid Glass Buttons — Bird Sound</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+     
+      height: 100vh;
+      background:#000;
+      margin: 0;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+
+    .crystal-btn {
+      background: rgba(255, 255, 255, 0.12);
+/*background:none;*/
+      border: 0px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(18px);
+      padding: 20px 44px;
+      font-size: 18px;
+      color: #e9f6ff;
+     border-radius: 50px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.7s ease;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      overflow: hidden;
+      font-weight:bolder;
+    }
+
+
+    /* Liquid Mode */
+    .crystal-btn.liquid {
+      transform: scale(1.25);
+      border-radius: 50px;
+      transition: all 2s ease;
+    }
+
+    .crystal-btn.liquid::after {
+      content: "";
+      position: absolute;
+      top: -10%;
+      left: -10%;
+      width: 120%;
+      height: 120%;
+border-radius: 50%; 
+background:
+  /* Sharp inner shine */
+  radial-gradient(
+    circle at 50% -50%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.55) 12%,
+    rgba(180, 235, 255, 0.25) 26%,
+    rgba(0, 160, 255, 0.12) 45%,
+    rgba(0, 120, 255, 0.05) 65%,
+    transparent 100%
+  ),
+  /* Lens streak highlights */
+  linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    transparent 60%
+  ),
+  linear-gradient(
+    300deg,
+    rgba(255, 255, 255, 0.25) 10%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 70%
+  );
+
+backdrop-filter: blur(22px) saturate(185%);
+-webkit-backdrop-filter: blur(22px) saturate(185%);
+
+      border-radius: inherit;
+ animation: liquid-wave 1s ease forwards;
+      filter: blur(4px);
+ }
+
+.crystal-btn:hover{
+background:
+  /* Sharp inner shine */
+  radial-gradient(
+    circle at 50% -50%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.55) 12%,
+    rgba(180, 235, 255, 0.25) 26%,
+    rgba(0, 160, 255, 0.12) 45%,
+    rgba(0, 120, 255, 0.05) 65%,
+    transparent 100%
+  ),
+  /* Lens streak highlights */
+  linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    transparent 60%
+  ),
+  linear-gradient(
+    300deg,
+    rgba(255, 255, 255, 0.25) 10%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 70%
+  );
+}
+
+
+ @keyframes liquid-wave {
+  0% { opacity: 1; transform: scale(1.2); }
+  50% { opacity: 1; transform: scale(1.4); } /* stays visible */
+  100% { opacity: 1; transform: scale(1.3); }
+}}
+
+  </style>
+</head>
+<body>
+
+  <button class="crystal-btn">Home</button>
+  
+
+  <!-- 🔊 Bird Chirping Audio -->
+  <audio id="birdSound"
+    src="sandbox:/mnt/data/Bird Sound  Birds Chirping Copyright Free  Morning Birds Sound for youtube Videos  Download free - Komal Faraz (youtube)">
+  </audio>
+
+<script>
+  const buttons = document.querySelectorAll(".crystal-btn");
+  const sound = document.getElementById("birdSound");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+
+      // Reset all buttons first
+      buttons.forEach(b => {
+        b.classList.remove("liquid");
+        b.style.animationPlayState = "running"; // reset animation
+        b.style.color = "#e9f6ff"; // return to default text color
+      });
+
+      // Add effect to the clicked button
+      btn.classList.add("liquid");
+
+      // Play sound again from start
+      sound.currentTime = 0;
+      sound.play();
+    });
+
+    // Freeze animation on final frame
+    btn.addEventListener("animationend", () => {
+      btn.style.animationPlayState = "paused";
+    });
+  });
+</script>
+
+</body>
+</html>
